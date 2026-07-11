@@ -1,0 +1,130 @@
+package com.coder.smartexpensetracker.service.impl;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+
+import com.coder.smartexpensetracker.dto.AddExpenseRequest;
+import com.coder.smartexpensetracker.dto.AddExpenseResponse;
+import com.coder.smartexpensetracker.dto.ExpenseListResponse;
+import com.coder.smartexpensetracker.dto.ExpenseResponse;
+import com.coder.smartexpensetracker.dto.UpdateExpenseRequest;
+import com.coder.smartexpensetracker.entity.Expense;
+import com.coder.smartexpensetracker.entity.User;
+import com.coder.smartexpensetracker.repository.ExpenseRepository;
+import com.coder.smartexpensetracker.repository.UserRepository;
+import com.coder.smartexpensetracker.service.ExpenseService;
+
+@Service
+public class ExpenseServiceImpl implements ExpenseService {
+
+	// Fields (Repositories)
+    private final ExpenseRepository expenseRepository;
+    private final UserRepository userRepository;
+
+    // Constructor
+    public ExpenseServiceImpl(ExpenseRepository expenseRepository,
+                              UserRepository userRepository) {
+        this.expenseRepository = expenseRepository;
+        this.userRepository = userRepository;
+    }
+
+	@Override
+	public AddExpenseResponse addExpense(AddExpenseRequest request) {
+		User user = userRepository.findById(request.getUserId())
+		        .orElseThrow(() -> new RuntimeException("User not found"));
+		
+		 // Create Expense object
+        Expense expense = new Expense();
+        expense.setAmount(request.getAmount());
+        expense.setCategory(request.getCategory());
+        expense.setDescription(request.getDescription());
+        expense.setExpenseDate(request.getExpenseDate());
+        expense.setUser(user);
+
+        // Save expense
+        Expense savedExpense = expenseRepository.save(expense);
+
+        // Prepare response
+        AddExpenseResponse response = new AddExpenseResponse();
+        response.setExpenseId(savedExpense.getExpenseId());
+        response.setAmount(savedExpense.getAmount());
+        response.setCategory(savedExpense.getCategory());
+        response.setDescription(savedExpense.getDescription());
+        response.setExpenseDate(savedExpense.getExpenseDate());
+        response.setMessage("Expense Added Successfully");
+
+        return response;
+   
+	}
+
+	@Override
+	public List<ExpenseListResponse> getExpensesByUser(Long userId) {
+		User user = userRepository.findById(userId)
+	            .orElseThrow(() -> new RuntimeException("User not found"));
+
+	    List<Expense> expenses = expenseRepository.findByUser(user);
+
+	    List<ExpenseListResponse> responseList = new ArrayList<>();
+
+	    for (Expense expense : expenses) {
+
+	        ExpenseListResponse response = new ExpenseListResponse();
+
+	        response.setExpenseId(expense.getExpenseId());
+	        response.setAmount(expense.getAmount());
+	        response.setCategory(expense.getCategory());
+	        response.setDescription(expense.getDescription());
+	        response.setExpenseDate(expense.getExpenseDate());
+
+	        responseList.add(response);
+	    }
+
+	    return responseList;
+	}
+	
+	@Override
+	public ExpenseResponse updateExpense(Long expenseId, UpdateExpenseRequest request) {
+
+	    // Find the existing expense
+	    Expense expense = expenseRepository.findById(expenseId)
+	            .orElseThrow(() -> new RuntimeException("Expense not found"));
+
+	    // Update the fields
+	    expense.setAmount(request.getAmount());
+	    expense.setCategory(request.getCategory());
+	    expense.setDescription(request.getDescription());
+	    expense.setExpenseDate(request.getExpenseDate());
+
+	    // Save the updated expense
+	    Expense updatedExpense = expenseRepository.save(expense);
+
+	    // Prepare response
+	    ExpenseResponse response = new ExpenseResponse();
+	    response.setExpenseId(updatedExpense.getExpenseId());
+	    response.setAmount(updatedExpense.getAmount());
+	    response.setCategory(updatedExpense.getCategory());
+	    response.setDescription(updatedExpense.getDescription());
+	    response.setExpenseDate(updatedExpense.getExpenseDate());
+	    response.setMessage("Expense Updated Successfully");
+
+	    return response;
+	}
+	
+	public void deleteExpense(Long expenseId) {
+
+	    // Find the expense
+	    Expense expense = expenseRepository.findById(expenseId)
+	            .orElseThrow(() -> new RuntimeException("Expense not found"));
+
+	    // Delete the expense
+	    expenseRepository.delete(expense);
+	}
+
+	
+	
+	
+	
+	
+}
