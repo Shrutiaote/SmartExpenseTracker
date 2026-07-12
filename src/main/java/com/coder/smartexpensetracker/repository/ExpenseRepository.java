@@ -3,12 +3,42 @@ package com.coder.smartexpensetracker.repository;
 import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
+import com.coder.smartexpensetracker.dto.CategoryReportResponse;
 import com.coder.smartexpensetracker.entity.Expense;
 import com.coder.smartexpensetracker.entity.User;
 
 public interface ExpenseRepository extends JpaRepository<Expense, Long> {
 
     List<Expense> findByUser(User user);
+    
+    @Query("SELECT COALESCE(SUM(e.amount), 0) FROM Expense e WHERE e.user.userId = :userId")
+    Double getTotalExpensesByUser(@Param("userId") Long userId);
 
+    
+    @Query("SELECT COUNT(e) FROM Expense e WHERE e.user.userId = :userId")
+    Long getTotalTransactionsByUser(@Param("userId") Long userId);
+
+    @Query("SELECT COALESCE(MAX(e.amount), 0) FROM Expense e WHERE e.user.userId = :userId")
+    Double getHighestExpenseByUser(@Param("userId") Long userId);
+
+    @Query("SELECT COALESCE(AVG(e.amount), 0) FROM Expense e WHERE e.user.userId = :userId")
+    Double getAverageExpenseByUser(@Param("userId") Long userId);
+    
+    @Query("""
+    	       SELECT NEW com.coder.smartexpensetracker.dto.response.CategoryReportResponse(
+    	           e.category,
+    	           SUM(e.amount)
+    	       )
+    	       FROM Expense e
+    	       WHERE e.user.userId = :userId
+    	       GROUP BY e.category
+    	       ORDER BY SUM(e.amount) DESC
+    	       """)
+    List<CategoryReportResponse> getCategoryWiseExpenses(
+    	        @Param("userId") Long userId);
+    
+    
 }
