@@ -1,24 +1,33 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Login from "./pages/auth/Login";
-import Register from "./pages/auth/Register";
-import Dashboard from "./pages/dashboard/Dashboard";
+
+import Login from "./components/Login";
+import Dashboard from "./components/Dashboard";
+import ExpenseList from "./components/ExpenseList";
+import Register from "./components/Register";
+import AddExpense from "./components/AddExpense";
+import UpdateExpense from "./components/UpdateExpense";
+import CategoryReport from "./components/CategoryReport";
+import MonthlyReport from "./components/MonthlyReport";
 
 
-function Home() {
-  return <h1>Welcome to Smart Expense Tracker</h1>;
-}
 
 function App() {
-  return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
-        <Route path="/dashboard" element={<Dashboard />} />
-      </Routes>
-    </BrowserRouter>
-  );
+    return (
+        <BrowserRouter>
+            <Routes>
+                <Route path="/" element={<Login />} />
+                <Route path="/dashboard" element={<Dashboard />} />
+                <Route path="/expenses" element={<ExpenseList />} />
+                <Route path="/register" element={<Register />} />
+                <Route path="/add-expense" element={<AddExpense />} />
+                <Route path="/update-expense/:expenseId" element={<UpdateExpense />} />
+                <Route path="/category-report" element={<CategoryReport />}/>
+                <Route path="/monthly-report" element={<MonthlyReport />}/>
+
+            </Routes>
+        </BrowserRouter>
+    );
 }
+
 
 export default App;

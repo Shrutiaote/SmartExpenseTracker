@@ -17,4 +17,6 @@ public interface ExpenseService {
     ExpenseResponse updateExpense(Long expenseId, UpdateExpenseRequest request);
 
     void deleteExpense(Long expenseId);
+    
+    ExpenseResponse getExpenseById(Long expenseId);
 }

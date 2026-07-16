@@ -8,6 +8,10 @@ import com.coder.smartexpensetracker.service.DashboardService;
 
 @RestController
 @RequestMapping("/api/dashboard")
+@CrossOrigin(origins = {
+	    "http://localhost:5173",
+	    "http://localhost:5174"
+	})
 public class DashboardController {
 
     private final DashboardService dashboardService;

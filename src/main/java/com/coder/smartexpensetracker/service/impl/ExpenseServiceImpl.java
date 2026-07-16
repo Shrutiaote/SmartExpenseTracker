@@ -122,6 +122,22 @@ public class ExpenseServiceImpl implements ExpenseService {
 	    expenseRepository.delete(expense);
 	}
 
+	@Override
+	public ExpenseResponse getExpenseById(Long expenseId) {
+		Expense expense = expenseRepository.findById(expenseId)
+	            .orElseThrow(() -> new RuntimeException("Expense Not Found"));
+
+	    ExpenseResponse response = new ExpenseResponse();
+
+	    response.setExpenseId(expense.getExpenseId());
+	    response.setAmount(expense.getAmount());
+	    response.setCategory(expense.getCategory());
+	    response.setDescription(expense.getDescription());
+	    response.setExpenseDate(expense.getExpenseDate());
+
+	    return response;
+	}
+
 	
 	
 	

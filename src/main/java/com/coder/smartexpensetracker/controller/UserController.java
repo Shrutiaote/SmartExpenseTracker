@@ -15,6 +15,10 @@ import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/users")
+@CrossOrigin(origins = {
+	    "http://localhost:5173",
+	    "http://localhost:5174"
+	})
 @Validated
 public class UserController {
 

@@ -18,6 +18,10 @@ import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/expenses")
+@CrossOrigin(origins = {
+	    "http://localhost:5173",
+	    "http://localhost:5174"
+	})
 @Validated
 public class ExpenseController {
 
@@ -46,6 +50,18 @@ public class ExpenseController {
 
         return ResponseEntity.ok(expenses);
     }
+    
+    @GetMapping("/{expenseId}")
+    public ResponseEntity<ExpenseResponse> getExpenseById(
+            @PathVariable Long expenseId) {
+
+        ExpenseResponse response = expenseService.getExpenseById(expenseId);
+
+        return ResponseEntity.ok(response);
+    }
+    
+    
+    
     
     // update expense
     @PutMapping("/{expenseId}")

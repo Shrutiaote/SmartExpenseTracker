@@ -1,5 +1,6 @@
 package com.coder.smartexpensetracker.repository;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -28,7 +29,7 @@ public interface ExpenseRepository extends JpaRepository<Expense, Long> {
     Double getAverageExpenseByUser(@Param("userId") Long userId);
     
     @Query("""
-    	       SELECT NEW com.coder.smartexpensetracker.dto.response.CategoryReportResponse(
+    	       SELECT NEW com.coder.smartexpensetracker.dto.CategoryReportResponse(
     	           e.category,
     	           SUM(e.amount)
     	       )
@@ -40,5 +41,15 @@ public interface ExpenseRepository extends JpaRepository<Expense, Long> {
     List<CategoryReportResponse> getCategoryWiseExpenses(
     	        @Param("userId") Long userId);
     
+    @Query("""
+    	       SELECT COALESCE(SUM(e.amount), 0)
+    	       FROM Expense e
+    	       WHERE e.user.userId = :userId
+    	       AND e.expenseDate BETWEEN :startDate AND :endDate
+    	       """)
+    	Double getMonthlyExpense(
+    	        @Param("userId") Long userId,
+    	        @Param("startDate") LocalDate startDate,
+    	        @Param("endDate") LocalDate endDate);
     
 }
