@@ -15,6 +15,7 @@ import com.coder.smartexpensetracker.entity.User;
 import com.coder.smartexpensetracker.repository.ExpenseRepository;
 import com.coder.smartexpensetracker.repository.UserRepository;
 import com.coder.smartexpensetracker.service.ExpenseService;
+import com.coder.smartexpensetracker.service.NotificationService;
 
 @Service
 public class ExpenseServiceImpl implements ExpenseService {
@@ -22,12 +23,14 @@ public class ExpenseServiceImpl implements ExpenseService {
 	// Fields (Repositories)
     private final ExpenseRepository expenseRepository;
     private final UserRepository userRepository;
+    private final NotificationService notificationService;
 
     // Constructor
     public ExpenseServiceImpl(ExpenseRepository expenseRepository,
-                              UserRepository userRepository) {
+                              UserRepository userRepository, NotificationService notificationService) {
         this.expenseRepository = expenseRepository;
         this.userRepository = userRepository;
+		this.notificationService = notificationService;
     }
 
 	@Override
@@ -45,6 +48,15 @@ public class ExpenseServiceImpl implements ExpenseService {
 
         // Save expense
         Expense savedExpense = expenseRepository.save(expense);
+        notificationService.createNotification(
+                user.getUserId(),
+                "Expense Added",
+                "₹" + savedExpense.getAmount()
+                        + " added under "
+                        + savedExpense.getCategory()
+                        + " category."
+        );
+        
 
         // Prepare response
         AddExpenseResponse response = new AddExpenseResponse();
@@ -99,6 +111,11 @@ public class ExpenseServiceImpl implements ExpenseService {
 
 	    // Save the updated expense
 	    Expense updatedExpense = expenseRepository.save(expense);
+	    notificationService.createNotification(
+	            expense.getUser().getUserId(),
+	            "Expense Updated",
+	            "Expense updated successfully."
+	    );
 
 	    // Prepare response
 	    ExpenseResponse response = new ExpenseResponse();
@@ -118,6 +135,11 @@ public class ExpenseServiceImpl implements ExpenseService {
 	    Expense expense = expenseRepository.findById(expenseId)
 	            .orElseThrow(() -> new RuntimeException("Expense not found"));
 
+	    notificationService.createNotification(
+	            expense.getUser().getUserId(),
+	            "Expense Deleted",
+	            "Expense removed successfully."
+	    );
 	    // Delete the expense
 	    expenseRepository.delete(expense);
 	}

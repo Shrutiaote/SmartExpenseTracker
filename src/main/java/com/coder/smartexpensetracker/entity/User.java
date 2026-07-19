@@ -2,6 +2,7 @@ package com.coder.smartexpensetracker.entity;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 
 import jakarta.persistence.*;
 
@@ -41,6 +42,9 @@ public class User {
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "role_id")
     private Role role;
+    
+    @OneToMany(mappedBy = "user")
+    private List<Notification> notifications;
 
     public User() {
     }

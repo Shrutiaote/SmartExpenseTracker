@@ -11,6 +11,7 @@ function Dashboard() {
     const [highestExpense, setHighestExpense] = useState(0);
     const [averageExpense, setAverageExpense] = useState(0);
     const firstName = localStorage.getItem("firstName");
+    const [unreadCount, setUnreadCount] = useState(0);
 
     async function loadDashboard() {
 
@@ -32,6 +33,14 @@ function Dashboard() {
             console.log("Failed to load dashboard");
 
         }
+
+        
+
+const notificationResponse = await axios.get(
+    `http://localhost:8080/api/notifications/unread/${userId}`
+);
+
+setUnreadCount(notificationResponse.data.unreadCount);
 
     }
 
@@ -139,6 +148,38 @@ function Dashboard() {
         <button className="btn btn-primary" onClick={() => navigate("/monthly-report")}>
             Monthly Report
         </button>
+
+       <button className="btn btn-primary"
+    onClick={() => navigate("/notifications")}
+    style={{
+        position: "relative",
+        padding: "10px 20px",
+        marginLeft: "10px"
+    }}
+>
+    🔔 Notifications
+
+    {
+        unreadCount > 0 &&
+        (
+            <span
+                style={{
+                    position: "absolute",
+                    top: "-8px",
+                    right: "-8px",
+                    background: "red",
+                    color: "white",
+                    borderRadius: "50%",
+                    padding: "2px 8px",
+                    fontSize: "12px"
+                }}
+            >
+                {unreadCount}
+            </span>
+        )
+    }
+
+</button>
 
         <button className="btn btn-danger" onClick={logout}>
             Logout
