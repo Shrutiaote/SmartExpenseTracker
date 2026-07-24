@@ -4,9 +4,11 @@ import java.time.LocalDate;
 
 import org.springframework.stereotype.Service;
 
+
 import com.coder.smartexpensetracker.dto.MonthlyReportResponse;
 import com.coder.smartexpensetracker.repository.ExpenseRepository;
 import com.coder.smartexpensetracker.service.MonthlyReportService;
+
 
 @Service
 public class MonthlyReportServiceImpl implements MonthlyReportService {
@@ -36,4 +38,7 @@ public class MonthlyReportServiceImpl implements MonthlyReportService {
     	            totalExpense
     	    );
     }
+
 }
+
+	

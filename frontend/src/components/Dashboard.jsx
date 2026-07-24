@@ -181,6 +181,33 @@ setUnreadCount(notificationResponse.data.unreadCount);
 
 </button>
 
+<button
+    className="btn btn-secondary"
+    onClick={() => navigate("/borrow-lend")}
+>
+    Borrow & Lend
+</button>
+
+<button
+    className="btn btn-primary"
+    onClick={() => navigate("/budget")}>
+    Budget
+</button>
+
+<button
+    className="btn btn-primary"
+    onClick={() => navigate("/expense-search")}
+>
+    🔍 Search Expenses
+</button> 
+
+<button
+    className="btn btn-primary"
+    onClick={() => navigate("/profile")}
+>
+    👤 My Profile
+</button>
+
         <button className="btn btn-danger" onClick={logout}>
             Logout
         </button>

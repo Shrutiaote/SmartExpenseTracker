@@ -1,5 +1,6 @@
 package com.coder.smartexpensetracker.service;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import com.coder.smartexpensetracker.dto.AddExpenseRequest;
@@ -19,4 +20,13 @@ public interface ExpenseService {
     void deleteExpense(Long expenseId);
     
     ExpenseResponse getExpenseById(Long expenseId);
+    
+    List<ExpenseResponse> searchExpenses(
+            Long userId,
+            String keyword,
+            String category,
+            LocalDate startDate,
+            LocalDate endDate,
+            Double minAmount,
+            Double maxAmount);
 }

@@ -52,4 +52,51 @@ public interface ExpenseRepository extends JpaRepository<Expense, Long> {
     	        @Param("startDate") LocalDate startDate,
     	        @Param("endDate") LocalDate endDate);
     
+    @Query("""
+            SELECT e
+            FROM Expense e
+            WHERE e.user.userId = :userId
+
+            AND (
+                :keyword IS NULL
+                OR LOWER(e.description)
+                LIKE LOWER(CONCAT('%', :keyword, '%'))
+            )
+
+            AND (
+                :category IS NULL
+                OR e.category = :category
+            )
+
+            AND (
+                :startDate IS NULL
+                OR e.expenseDate >= :startDate
+            )
+
+            AND (
+                :endDate IS NULL
+                OR e.expenseDate <= :endDate
+            )
+
+            AND (
+                :minAmount IS NULL
+                OR e.amount >= :minAmount
+            )
+
+            AND (
+                :maxAmount IS NULL
+                OR e.amount <= :maxAmount
+            )
+
+            ORDER BY e.expenseDate DESC
+            """)
+    List<Expense> searchExpenses(
+            @Param("userId") Long userId,
+            @Param("keyword") String keyword,
+            @Param("category") String category,
+            @Param("startDate") LocalDate startDate,
+            @Param("endDate") LocalDate endDate,
+            @Param("minAmount") Double minAmount,
+            @Param("maxAmount") Double maxAmount
+    );
 }

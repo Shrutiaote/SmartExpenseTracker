@@ -1,5 +1,6 @@
 package com.coder.smartexpensetracker.service.impl;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -158,6 +159,44 @@ public class ExpenseServiceImpl implements ExpenseService {
 	    response.setExpenseDate(expense.getExpenseDate());
 
 	    return response;
+	}
+	
+	@Override
+	public List<ExpenseResponse> searchExpenses(
+	        Long userId,
+	        String keyword,
+	        String category,
+	        LocalDate startDate,
+	        LocalDate endDate,
+	        Double minAmount,
+	        Double maxAmount) {
+
+	    List<Expense> expenses =
+	            expenseRepository.searchExpenses(
+	                    userId,
+	                    keyword,
+	                    category,
+	                    startDate,
+	                    endDate,
+	                    minAmount,
+	                    maxAmount);
+
+	    List<ExpenseResponse> responseList = new ArrayList<>();
+
+	    for (Expense expense : expenses) {
+
+	        ExpenseResponse response = new ExpenseResponse();
+
+	        response.setExpenseId(expense.getExpenseId());
+	        response.setAmount(expense.getAmount());
+	        response.setCategory(expense.getCategory());
+	        response.setDescription(expense.getDescription());
+	        response.setExpenseDate(expense.getExpenseDate());
+
+	        responseList.add(response);
+	    }
+
+	    return responseList;
 	}
 
 	

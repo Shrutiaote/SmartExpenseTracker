@@ -1,7 +1,9 @@
 package com.coder.smartexpensetracker.controller;
 
+import java.time.LocalDate;
 import java.util.List;
 
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
@@ -80,5 +82,43 @@ public class ExpenseController {
         expenseService.deleteExpense(expenseId);
 
         return ResponseEntity.ok("Expense Deleted Successfully");
+    }
+    
+    @GetMapping("/search")
+    public ResponseEntity<List<ExpenseResponse>> searchExpenses(
+
+            @RequestParam Long userId,
+
+            @RequestParam(required = false)
+            String keyword,
+
+            @RequestParam(required = false)
+            String category,
+
+            @RequestParam(required = false)
+            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+            LocalDate startDate,
+
+            @RequestParam(required = false)
+            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+            LocalDate endDate,
+
+            @RequestParam(required = false)
+            Double minAmount,
+
+            @RequestParam(required = false)
+            Double maxAmount) {
+
+        return ResponseEntity.ok(
+                expenseService.searchExpenses(
+                        userId,
+                        keyword,
+                        category,
+                        startDate,
+                        endDate,
+                        minAmount,
+                        maxAmount
+                )
+        );
     }
 }
