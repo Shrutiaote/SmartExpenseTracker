@@ -4,6 +4,8 @@ function Navbar() {
 
     const navigate = useNavigate();
 
+    const firstName = localStorage.getItem("firstName");
+
     function logout() {
 
         localStorage.clear();
@@ -14,44 +16,113 @@ function Navbar() {
 
     return (
 
-        <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
+        <nav className="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
 
             <div className="container">
 
-                <Link className="navbar-brand" to="/dashboard">
-                    Smart Expense Tracker
+                {/* Brand */}
+
+                <Link
+                    className="navbar-brand fw-bold"
+                    to="/dashboard"
+                >
+                    💰 Smart Expense Tracker
                 </Link>
 
-                <div className="navbar-nav">
 
-                    <Link className="nav-link" to="/dashboard">
-                        Dashboard
-                    </Link>
+                {/* Mobile Toggle Button */}
 
-                    <Link className="nav-link" to="/add-expense">
-                        Add Expense
-                    </Link>
+                <button
+                    className="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#mainNavbar"
+                >
 
-                    <Link className="nav-link" to="/expenses">
-                        Expenses
-                    </Link>
+                    <span className="navbar-toggler-icon"></span>
 
-                    <Link className="nav-link" to="/category-report">
-                        Category Report
-                    </Link>
+                </button>
 
-                    <Link className="nav-link" to="/monthly-report">
-                        Monthly Report
-                    </Link>
 
-                    <button className="btn btn-outline-light me-2" onClick={() => navigate("/budget")}>💰 Budget </button>
+                {/* Navigation */}
 
-                    <button
-                        className="btn btn-danger ms-3"
-                        onClick={logout}
-                    >
-                        Logout
-                    </button>
+                <div
+                    className="collapse navbar-collapse"
+                    id="mainNavbar"
+                >
+
+                    <div className="navbar-nav me-auto">
+
+                        <Link
+                            className="nav-link"
+                            to="/dashboard"
+                        >
+                            🏠 Dashboard
+                        </Link>
+
+                        <Link
+                            className="nav-link"
+                            to="/add-expense"
+                        >
+                            ➕ Add Expense
+                        </Link>
+
+                        <Link
+                            className="nav-link"
+                            to="/expenses"
+                        >
+                            💸 Expenses
+                        </Link>
+
+                        <Link
+                            className="nav-link"
+                            to="/budget"
+                        >
+                            💰 Budget
+                        </Link>
+
+                        <Link className="nav-link" to="/borrow-lend">
+                🤝 Borrow & Lend
+               </Link>
+
+                        <Link
+                            className="nav-link"
+                            to="/category-report"
+                        >
+                            📊 Categories
+                        </Link>
+
+                        <Link
+                            className="nav-link"
+                            to="/monthly-report"
+                        >
+                            📅 Monthly Report
+                        </Link>
+
+                    </div>
+
+
+
+
+                    {/* Right Side */}
+
+                    <div className="d-flex align-items-center gap-2">
+
+                        <Link
+                            to="/profile"
+                            className="btn btn-outline-light btn-sm"
+                        >
+                            👤 {firstName || "Profile"}
+                        </Link>
+
+                        <button
+                            className="btn btn-danger btn-sm"
+                            onClick={logout}
+                        >
+                            🚪 Logout
+                        </button>
+
+                    </div>
 
                 </div>
 

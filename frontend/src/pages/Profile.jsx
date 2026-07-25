@@ -4,6 +4,7 @@ import Navbar from "../components/Navbar";
 import { useNavigate } from "react-router-dom";
 
 function Profile() {
+
     const navigate = useNavigate();
 
     const [profile, setProfile] = useState(null);
@@ -57,8 +58,7 @@ function Profile() {
                     lastName: profile.lastName,
                     phone: profile.phone,
                     gender: profile.gender,
-                    dateOfBirth: profile.dateOfBirth,
-                   
+                    dateOfBirth: profile.dateOfBirth
                 }
             );
 
@@ -66,7 +66,6 @@ function Profile() {
 
             setEditing(false);
 
-            // Update first name in localStorage
             localStorage.setItem(
                 "firstName",
                 response.data.firstName
@@ -87,9 +86,27 @@ function Profile() {
     if (!profile) {
 
         return (
-            <h3 className="text-center mt-5">
-                Loading Profile...
-            </h3>
+
+            <>
+
+                <Navbar />
+
+                <div className="text-center mt-5">
+
+                    <div
+                        className="spinner-border text-primary"
+                        role="status"
+                    >
+                    </div>
+
+                    <p className="mt-3 text-muted">
+                        Loading Profile...
+                    </p>
+
+                </div>
+
+            </>
+
         );
 
     }
@@ -100,222 +117,355 @@ function Profile() {
 
             <Navbar />
 
-            <div className="container mt-4">
+            <div className="container mt-5 mb-5">
 
-                <h2 className="text-center">
-                    👤 My Profile
-                </h2>
+                {/* Header */}
 
-                <hr />
+                <div className="text-center mb-4">
 
-                <div
-                    className="card mx-auto shadow"
-                    style={{ maxWidth: "600px" }}
-                >
+                    <div
+                        className="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center mx-auto mb-3"
+                        style={{
+                            width: "90px",
+                            height: "90px",
+                            fontSize: "40px"
+                        }}
+                    >
+                        👤
+                    </div>
 
-                    <div className="card-body">
+                    <h2 className="fw-bold">
+                        My Profile
+                    </h2>
 
-                        {
+                    <p className="text-muted">
+                        Manage your personal information
+                    </p>
 
-                            editing ?
-
-                            (
-
-                                <form onSubmit={updateProfile}>
-
-                                    <div className="mb-3">
-
-                                        <label>
-                                            First Name
-                                        </label>
-
-                                        <input
-                                            type="text"
-                                            name="firstName"
-                                            className="form-control"
-                                            value={profile.firstName || ""}
-                                            onChange={handleChange}
-                                        />
-
-                                    </div>
-
-                                    <div className="mb-3">
-
-                                        <label>
-                                            Last Name
-                                        </label>
-
-                                        <input
-                                            type="text"
-                                            name="lastName"
-                                            className="form-control"
-                                            value={profile.lastName || ""}
-                                            onChange={handleChange}
-                                        />
-
-                                    </div>
-
-                                    <div className="mb-3">
-
-                                        <label>
-                                            Email
-                                        </label>
-
-                                        <input
-                                            type="email"
-                                            className="form-control"
-                                            value={profile.email || ""}
-                                            disabled
-                                        />
-
-                                    </div>
-
-                                    <div className="mb-3">
-
-                                        <label>
-                                            Phone
-                                        </label>
-
-                                        <input
-                                            type="text"
-                                            name="phone"
-                                            className="form-control"
-                                            value={profile.phone || ""}
-                                            onChange={handleChange}
-                                        />
-
-                                    </div>
-
-                                    <div className="mb-3">
-
-                                        <label>
-                                            Gender
-                                        </label>
-
-                                        <select
-                                            name="gender"
-                                            className="form-control"
-                                            value={profile.gender || ""}
-                                            onChange={handleChange}
-                                        >
-
-                                            <option value="">
-                                                Select Gender
-                                            </option>
-
-                                            <option value="Male">
-                                                Male
-                                            </option>
-
-                                            <option value="Female">
-                                                Female
-                                            </option>
-
-                                            <option value="Other">
-                                                Other
-                                            </option>
-
-                                        </select>
-
-                                    </div>
-
-                                    <div className="mb-3">
-
-                                        <label>
-                                            Date of Birth
-                                        </label>
-
-                                        <input
-                                            type="date"
-                                            name="dateOfBirth"
-                                            className="form-control"
-                                            value={profile.dateOfBirth || ""}
-                                            onChange={handleChange}
-                                        />
-
-                                    </div>
-
-                                    <button
-                                        type="submit"
-                                        className="btn btn-success me-2"
-                                    >
-                                        Save Changes
-                                    </button>
-
-                                    <button
-                                        type="button"
-                                        className="btn btn-secondary"
-                                        onClick={() => {
-                                            loadProfile();
-                                            setEditing(false);
-                                        }}
-                                    >
-                                        Cancel
-                                    </button>
-
-                                </form>
-
-                            )
-
-                            :
-
-                            (
-
-                                <>
-
-                                    <h4 className="text-center mb-4">
-
-                                        {profile.firstName}{" "}
-                                        {profile.lastName}
-
-                                    </h4>
-
-                                    <p>
-                                        <strong>User ID:</strong>{" "}
-                                        {profile.userId}
-                                    </p>
-
-                                    <p>
-                                        <strong>Email:</strong>{" "}
-                                        {profile.email}
-                                    </p>
-
-                                    <p>
-                                        <strong>Phone:</strong>{" "}
-                                        {profile.phone || "Not Provided"}
-                                    </p>
-
-                                    <p>
-                                        <strong>Gender:</strong>{" "}
-                                        {profile.gender || "Not Provided"}
-                                    </p>
-
-                                    <p>
-                                        <strong>Date of Birth:</strong>{" "}
-                                        {profile.dateOfBirth || "Not Provided"}
-                                    </p>
+                </div>
 
 
-                                    <div className="text-center mt-4">
+                {/* Profile Card */}
 
-                                        <button
-                                            className="btn btn-primary"
-                                            onClick={() =>
-                                                setEditing(true)
-                                            }
-                                        >
-                                            ✏️ Edit Profile
-                                        </button>
+                <div className="row justify-content-center">
 
-                                        <button className="btn btn-warning ms-2" onClick={() => navigate("/change-password")}>🔐 Change Password</button>
+                    <div className="col-md-8 col-lg-6">
 
-                                    </div>
+                        <div className="card shadow-sm border-0">
 
-                                </>
+                            <div className="card-body p-4">
 
-                            )
+                                {
 
-                        }
+                                    editing
+
+                                        ?
+
+                                        (
+
+                                            <form onSubmit={updateProfile}>
+
+                                                <h5 className="fw-bold mb-4">
+                                                    ✏️ Edit Profile
+                                                </h5>
+
+
+                                                {/* First Name */}
+
+                                                <div className="mb-3">
+
+                                                    <label className="form-label fw-semibold">
+                                                        First Name
+                                                    </label>
+
+                                                    <input
+                                                        type="text"
+                                                        name="firstName"
+                                                        className="form-control"
+                                                        value={profile.firstName || ""}
+                                                        onChange={handleChange}
+                                                        required
+                                                    />
+
+                                                </div>
+
+
+                                                {/* Last Name */}
+
+                                                <div className="mb-3">
+
+                                                    <label className="form-label fw-semibold">
+                                                        Last Name
+                                                    </label>
+
+                                                    <input
+                                                        type="text"
+                                                        name="lastName"
+                                                        className="form-control"
+                                                        value={profile.lastName || ""}
+                                                        onChange={handleChange}
+                                                        required
+                                                    />
+
+                                                </div>
+
+
+                                                {/* Email */}
+
+                                                <div className="mb-3">
+
+                                                    <label className="form-label fw-semibold">
+                                                        📧 Email
+                                                    </label>
+
+                                                    <input
+                                                        type="email"
+                                                        className="form-control"
+                                                        value={profile.email || ""}
+                                                        disabled
+                                                    />
+
+                                                    <small className="text-muted">
+                                                        Email cannot be changed
+                                                    </small>
+
+                                                </div>
+
+
+                                                {/* Phone */}
+
+                                                <div className="mb-3">
+
+                                                    <label className="form-label fw-semibold">
+                                                        📱 Phone
+                                                    </label>
+
+                                                    <input
+                                                        type="text"
+                                                        name="phone"
+                                                        className="form-control"
+                                                        value={profile.phone || ""}
+                                                        onChange={handleChange}
+                                                    />
+
+                                                </div>
+
+
+                                                {/* Gender */}
+
+                                                <div className="mb-3">
+
+                                                    <label className="form-label fw-semibold">
+                                                        ⚧ Gender
+                                                    </label>
+
+                                                    <select
+                                                        name="gender"
+                                                        className="form-select"
+                                                        value={profile.gender || ""}
+                                                        onChange={handleChange}
+                                                    >
+
+                                                        <option value="">
+                                                            Select Gender
+                                                        </option>
+
+                                                        <option value="Male">
+                                                            Male
+                                                        </option>
+
+                                                        <option value="Female">
+                                                            Female
+                                                        </option>
+
+                                                        <option value="Other">
+                                                            Other
+                                                        </option>
+
+                                                    </select>
+
+                                                </div>
+
+
+                                                {/* Date of Birth */}
+
+                                                <div className="mb-4">
+
+                                                    <label className="form-label fw-semibold">
+                                                        🎂 Date of Birth
+                                                    </label>
+
+                                                    <input
+                                                        type="date"
+                                                        name="dateOfBirth"
+                                                        className="form-control"
+                                                        value={profile.dateOfBirth || ""}
+                                                        onChange={handleChange}
+                                                    />
+
+                                                </div>
+
+
+                                                {/* Buttons */}
+
+                                                <div className="d-flex gap-2">
+
+                                                    <button
+                                                        type="submit"
+                                                        className="btn btn-success flex-grow-1"
+                                                    >
+                                                        💾 Save Changes
+                                                    </button>
+
+                                                    <button
+                                                        type="button"
+                                                        className="btn btn-outline-secondary"
+                                                        onClick={() => {
+
+                                                            loadProfile();
+                                                            setEditing(false);
+
+                                                        }}
+                                                    >
+                                                        Cancel
+                                                    </button>
+
+                                                </div>
+
+                                            </form>
+
+                                        )
+
+                                        :
+
+                                        (
+
+                                            <>
+
+                                                {/* Name */}
+
+                                                <div className="text-center mb-4">
+
+                                                    <h4 className="fw-bold">
+
+                                                        {profile.firstName}{" "}
+                                                        {profile.lastName}
+
+                                                    </h4>
+
+                                                    <span className="badge bg-primary">
+                                                        Smart Expense Tracker User
+                                                    </span>
+
+                                                </div>
+
+
+                                                {/* Information */}
+
+                                                <div className="list-group mb-4">
+
+                                                    <div className="list-group-item d-flex justify-content-between">
+
+                                                        <strong>
+                                                            🆔 User ID
+                                                        </strong>
+
+                                                        <span>
+                                                            {profile.userId}
+                                                        </span>
+
+                                                    </div>
+
+
+                                                    <div className="list-group-item d-flex justify-content-between">
+
+                                                        <strong>
+                                                            📧 Email
+                                                        </strong>
+
+                                                        <span>
+                                                            {profile.email}
+                                                        </span>
+
+                                                    </div>
+
+
+                                                    <div className="list-group-item d-flex justify-content-between">
+
+                                                        <strong>
+                                                            📱 Phone
+                                                        </strong>
+
+                                                        <span>
+                                                            {profile.phone || "Not Provided"}
+                                                        </span>
+
+                                                    </div>
+
+
+                                                    <div className="list-group-item d-flex justify-content-between">
+
+                                                        <strong>
+                                                            ⚧ Gender
+                                                        </strong>
+
+                                                        <span>
+                                                            {profile.gender || "Not Provided"}
+                                                        </span>
+
+                                                    </div>
+
+
+                                                    <div className="list-group-item d-flex justify-content-between">
+
+                                                        <strong>
+                                                            🎂 Date of Birth
+                                                        </strong>
+
+                                                        <span>
+                                                            {profile.dateOfBirth || "Not Provided"}
+                                                        </span>
+
+                                                    </div>
+
+                                                </div>
+
+
+                                                {/* Buttons */}
+
+                                                <div className="d-flex justify-content-center gap-2 flex-wrap">
+
+                                                    <button
+                                                        className="btn btn-primary"
+                                                        onClick={() =>
+                                                            setEditing(true)
+                                                        }
+                                                    >
+                                                        ✏️ Edit Profile
+                                                    </button>
+
+                                                    <button
+                                                        className="btn btn-warning"
+                                                        onClick={() =>
+                                                            navigate(
+                                                                "/change-password"
+                                                            )
+                                                        }
+                                                    >
+                                                        🔐 Change Password
+                                                    </button>
+
+                                                </div>
+
+                                            </>
+
+                                        )
+
+                                }
+
+                            </div>
+
+                        </div>
 
                     </div>
 

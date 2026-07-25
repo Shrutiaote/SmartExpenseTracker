@@ -7,9 +7,18 @@ function MonthlyReport() {
 
     const navigate = useNavigate();
 
-    const [month, setMonth] = useState("");
-    const [year, setYear] = useState("");
+    const currentDate = new Date();
+
+    const [month, setMonth] = useState(
+        currentDate.getMonth() + 1
+    );
+
+    const [year, setYear] = useState(
+        currentDate.getFullYear()
+    );
+
     const [totalExpense, setTotalExpense] = useState(0);
+    const [reportGenerated, setReportGenerated] = useState(false);
 
     async function getReport() {
 
@@ -22,6 +31,7 @@ function MonthlyReport() {
             );
 
             setTotalExpense(response.data.totalExpense);
+            setReportGenerated(true);
 
         } catch (error) {
 
@@ -32,66 +42,188 @@ function MonthlyReport() {
 
     }
 
+    const monthNames = [
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December"
+    ];
+
     return (
 
         <>
 
-         <Navbar />
+            <Navbar />
 
-    <div className="container mt-4">
+            <div className="container mt-5 mb-5">
+
+                {/* Header */}
+
+                <div className="text-center mb-4">
+
+                    <h2 className="fw-bold">
+                        📅 Monthly Expense Report
+                    </h2>
+
+                    <p className="text-muted">
+                        Review your total spending for any month
+                    </p>
+
+                </div>
 
 
-            <h2>Monthly Expense Report</h2>
+                {/* Selection Card */}
 
-            <br />
+                <div className="row justify-content-center">
 
-            <label>Year</label>
+                    <div className="col-md-8 col-lg-6">
 
-            <br />
+                        <div className="card shadow-sm border-0">
 
-            <input
-            className="form-control"
-                type="number"
-                value={year}
-                onChange={(e) => setYear(e.target.value)}
-                placeholder="Enter Year"
-            />
+                            <div className="card-body p-4">
 
-            <br /><br />
+                                <h5 className="fw-bold mb-4">
+                                    🔍 Select Month
+                                </h5>
 
-            <label>Month</label>
 
-            <br />
+                                {/* Year */}
 
-            <input
-            className="form-control"
-                type="number"
-                min="1"
-                max="12"
-                value={month}
-                onChange={(e) => setMonth(e.target.value)}
-                placeholder="Enter Month"
-            />
+                                <div className="mb-3">
 
-            <br /><br />
+                                    <label className="form-label fw-semibold">
+                                        📆 Year
+                                    </label>
 
-            <button className="btn btn-primary" onClick={getReport}>
-                Get Report
-            </button>
+                                    <input
+                                        type="number"
+                                        className="form-control"
+                                        value={year}
+                                        min="2000"
+                                        max="2100"
+                                        onChange={(e) =>
+                                            setYear(Number(e.target.value))
+                                        }
+                                    />
 
-            <button
-                className="btn btn-primary"
-                onClick={() => navigate("/dashboard")}
-                style={{ marginLeft: "10px" }}
-            >
-                Back
-            </button>
+                                </div>
 
-            <hr />
 
-            <h3>Total Expense : ₹{totalExpense}</h3>
+                                {/* Month */}
 
-    </div>
+                                <div className="mb-4">
+
+                                    <label className="form-label fw-semibold">
+                                        📅 Month
+                                    </label>
+
+                                    <select
+                                        className="form-select"
+                                        value={month}
+                                        onChange={(e) =>
+                                            setMonth(Number(e.target.value))
+                                        }
+                                    >
+
+                                        {
+                                            monthNames.map(
+                                                (monthName, index) => (
+
+                                                    <option
+                                                        key={monthName}
+                                                        value={index + 1}
+                                                    >
+                                                        {monthName}
+                                                    </option>
+
+                                                )
+                                            )
+                                        }
+
+                                    </select>
+
+                                </div>
+
+
+                                {/* Buttons */}
+
+                                <div className="d-flex gap-2">
+
+                                    <button
+                                        className="btn btn-primary flex-grow-1"
+                                        onClick={getReport}
+                                    >
+                                        📊 Generate Report
+                                    </button>
+
+                                    <button
+                                        className="btn btn-outline-secondary"
+                                        onClick={() =>
+                                            navigate("/dashboard")
+                                        }
+                                    >
+                                        Back
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                {/* Report Result */}
+
+                {
+                    reportGenerated && (
+
+                        <div className="row justify-content-center mt-4">
+
+                            <div className="col-md-8 col-lg-6">
+
+                                <div className="card shadow-sm border-0">
+
+                                    <div className="card-body text-center p-4">
+
+                                        <div className="display-4 mb-3">
+                                            💸
+                                        </div>
+
+                                        <h5 className="text-muted">
+                                            Total Expense for{" "}
+                                            {monthNames[month - 1]} {year}
+                                        </h5>
+
+                                        <h1 className="fw-bold text-danger mt-3">
+                                            ₹{totalExpense}
+                                        </h1>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    )
+
+                }
+
+            </div>
+
         </>
 
     );

@@ -52,113 +52,211 @@ function AddExpense() {
     return (
 
         <>
-        <Navbar />
 
-        <div className="container mt-4">
+            <Navbar />
 
-            <h2>Add Expense</h2>
-            <div className="container mt-5">
+            <div className="container mt-5 mb-5">
 
-    <div className="card">
+                {/* Page Heading */}
 
-        <div className="card-body">
+                <div className="text-center mb-4">
 
-            <form onSubmit={handleSubmit}>
+                    <h2 className="fw-bold">
+                        ➕ Add New Expense
+                    </h2>
 
-                <div>
-                    <label>Amount</label><br />
-
-                    <input
-                    className="form-control"
-                        type="number"
-                        value={amount}
-                        onChange={(e) => setAmount(e.target.value)}
-                    />
+                    <p className="text-muted">
+                        Record your spending and keep track of your finances
+                    </p>
 
                 </div>
 
-                <br />
 
-                <div>
+                {/* Form Card */}
 
-                    <label>Category</label><br />
+                <div className="row justify-content-center">
 
-                    <select
-                        value={category}
-                        onChange={(e) => setCategory(e.target.value)}
-                    >
+                    <div className="col-md-8 col-lg-6">
 
-                        <option value="">Select Category</option>
-                        <option value="Food">Food</option>
-                        <option value="Travel">Travel</option>
-                        <option value="Shopping">Shopping</option>
-                        <option value="Bills">Bills</option>
-                        <option value="Medical">Medical</option>
-                        <option value="Others">Others</option>
+                        <div className="card shadow-sm border-0">
 
-                    </select>
+                            <div className="card-body p-4">
+
+                                <form onSubmit={handleSubmit}>
+
+                                    {/* Amount */}
+
+                                    <div className="mb-3">
+
+                                        <label className="form-label fw-semibold">
+                                            💰 Amount
+                                        </label>
+
+                                        <div className="input-group">
+
+                                            <span className="input-group-text">
+                                                ₹
+                                            </span>
+
+                                            <input
+                                                type="number"
+                                                className="form-control"
+                                                placeholder="Enter amount"
+                                                min="1"
+                                                value={amount}
+                                                onChange={(e) =>
+                                                    setAmount(e.target.value)
+                                                }
+                                                required
+                                            />
+
+                                        </div>
+
+                                    </div>
+
+
+                                    {/* Category */}
+
+                                    <div className="mb-3">
+
+                                        <label className="form-label fw-semibold">
+                                            🏷️ Category
+                                        </label>
+
+                                        <select
+                                            className="form-select"
+                                            value={category}
+                                            onChange={(e) =>
+                                                setCategory(e.target.value)
+                                            }
+                                            required
+                                        >
+
+                                            <option value="">
+                                                Select Category
+                                            </option>
+
+                                            <option value="Food">
+                                                🍔 Food
+                                            </option>
+
+                                            <option value="Travel">
+                                                🚗 Travel
+                                            </option>
+
+                                            <option value="Shopping">
+                                                🛍️ Shopping
+                                            </option>
+
+                                            <option value="Bills">
+                                                🧾 Bills
+                                            </option>
+
+                                            <option value="Medical">
+                                                💊 Medical
+                                            </option>
+
+                                            <option value="Others">
+                                                📦 Others
+                                            </option>
+
+                                        </select>
+
+                                    </div>
+
+
+                                    {/* Description */}
+
+                                    <div className="mb-3">
+
+                                        <label className="form-label fw-semibold">
+                                            📝 Description
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            className="form-control"
+                                            placeholder="What did you spend on?"
+                                            value={description}
+                                            onChange={(e) =>
+                                                setDescription(e.target.value)
+                                            }
+                                            required
+                                        />
+
+                                    </div>
+
+
+                                    {/* Date */}
+
+                                    <div className="mb-4">
+
+                                        <label className="form-label fw-semibold">
+                                            📅 Expense Date
+                                        </label>
+
+                                        <input
+                                            type="date"
+                                            className="form-control"
+                                            value={expenseDate}
+                                            onChange={(e) =>
+                                                setExpenseDate(e.target.value)
+                                            }
+                                            required
+                                        />
+
+                                    </div>
+
+
+                                    {/* Buttons */}
+
+                                    <div className="d-flex gap-2">
+
+                                        <button
+                                            type="submit"
+                                            className="btn btn-primary flex-grow-1"
+                                        >
+                                            ➕ Add Expense
+                                        </button>
+
+                                        <button
+                                            type="button"
+                                            className="btn btn-outline-secondary"
+                                            onClick={() =>
+                                                navigate("/expenses")
+                                            }
+                                        >
+                                            Cancel
+                                        </button>
+
+                                    </div>
+
+
+                                    {/* Message */}
+
+                                    {
+                                        message && (
+
+                                            <div className="alert alert-info mt-3 mb-0">
+
+                                                {message}
+
+                                            </div>
+
+                                        )
+                                    }
+
+                                </form>
+
+                            </div>
+
+                        </div>
+
+                    </div>
 
                 </div>
 
-                <br />
-
-                <div>
-
-                    <label>Description</label><br />
-
-                    <input
-                    className="form-control"
-                        type="text"
-                        value={description}
-                        onChange={(e) => setDescription(e.target.value)}
-                    />
-
-                </div>
-
-                <br />
-
-                <div>
-
-                    <label>Expense Date</label><br />
-
-                    <input
-                    className="form-control"
-                        type="date"
-                        value={expenseDate}
-                        onChange={(e) => setExpenseDate(e.target.value)}
-                    />
-
-                </div>
-
-                <br />
-
-                <button type="submit" className="btn btn-primary">
-
-                    Add Expense
-
-                </button>
-
-                <button
-                className="btn btn-primary"
-                    type="button"
-                    onClick={() => navigate("/expenses")}
-                    style={{ marginLeft: "10px" }}
-                >
-                    Cancel
-                </button>
-
-                <br /><br />
-
-                <p>{message}</p>
-
-            </form>
-       </div>
-
-       </div>
-
-    </div>
-
-</div>
+            </div>
 
         </>
 

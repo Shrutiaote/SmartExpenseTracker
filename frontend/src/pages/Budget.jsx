@@ -59,6 +59,8 @@ function Budget() {
 
             console.log(error);
 
+            alert("Failed to Save Budget");
+
         }
 
     }
@@ -75,79 +77,166 @@ function Budget() {
 
             <Navbar />
 
-            <div className="container mt-4">
+            <div className="container mt-5 mb-5">
 
-                <h2>Monthly Budget</h2>
+                {/* Page Header */}
 
-                <hr />
+                <div className="text-center mb-4">
 
-                <div className="row">
+                    <h2 className="fw-bold">
+                        💰 Monthly Budget
+                    </h2>
 
-                    <div className="col-md-4">
+                    <p className="text-muted">
+                        Set your budget and keep your spending under control
+                    </p>
 
-                        <label>Month</label>
+                </div>
 
-                        <input
-                            type="number"
-                            className="form-control"
-                            value={month}
-                            min="1"
-                            max="12"
-                            onChange={(e) => setMonth(e.target.value)}
-                        />
 
-                    </div>
+                {/* Budget Setup Card */}
 
-                    <div className="col-md-4">
+                <div className="card shadow-sm border-0 mb-4">
 
-                        <label>Year</label>
+                    <div className="card-body p-4">
 
-                        <input
-                            type="number"
-                            className="form-control"
-                            value={year}
-                            onChange={(e) => setYear(e.target.value)}
-                        />
+                        <h5 className="fw-bold mb-4">
+                            ⚙️ Set Your Budget
+                        </h5>
 
-                    </div>
+                        <div className="row g-3">
 
-                    <div className="col-md-4">
+                            {/* Month */}
 
-                        <label>Budget Amount</label>
+                            <div className="col-md-4">
 
-                        <input
-                            type="number"
-                            className="form-control"
-                            value={budgetAmount}
-                            onChange={(e) => setBudgetAmount(e.target.value)}
-                        />
+                                <label className="form-label fw-semibold">
+                                    📅 Month
+                                </label>
+
+                                <select
+                                    className="form-select"
+                                    value={month}
+                                    onChange={(e) =>
+                                        setMonth(Number(e.target.value))
+                                    }
+                                >
+
+                                    <option value="1">January</option>
+                                    <option value="2">February</option>
+                                    <option value="3">March</option>
+                                    <option value="4">April</option>
+                                    <option value="5">May</option>
+                                    <option value="6">June</option>
+                                    <option value="7">July</option>
+                                    <option value="8">August</option>
+                                    <option value="9">September</option>
+                                    <option value="10">October</option>
+                                    <option value="11">November</option>
+                                    <option value="12">December</option>
+
+                                </select>
+
+                            </div>
+
+
+                            {/* Year */}
+
+                            <div className="col-md-4">
+
+                                <label className="form-label fw-semibold">
+                                    📆 Year
+                                </label>
+
+                                <input
+                                    type="number"
+                                    className="form-control"
+                                    value={year}
+                                    min="2020"
+                                    onChange={(e) =>
+                                        setYear(Number(e.target.value))
+                                    }
+                                />
+
+                            </div>
+
+
+                            {/* Budget Amount */}
+
+                            <div className="col-md-4">
+
+                                <label className="form-label fw-semibold">
+                                    💵 Budget Amount
+                                </label>
+
+                                <div className="input-group">
+
+                                    <span className="input-group-text">
+                                        ₹
+                                    </span>
+
+                                    <input
+                                        type="number"
+                                        className="form-control"
+                                        placeholder="Enter budget amount"
+                                        value={budgetAmount}
+                                        min="1"
+                                        onChange={(e) =>
+                                            setBudgetAmount(e.target.value)
+                                        }
+                                    />
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <button
+                            className="btn btn-primary mt-4 px-4"
+                            onClick={saveBudget}
+                        >
+                            💾 Save Budget
+                        </button>
 
                     </div>
 
                 </div>
 
-                <br />
 
-                <button
-                    className="btn btn-primary"
-                    onClick={saveBudget}
-                >
-                    Save Budget
-                </button>
+                {/* Summary Cards */}
 
-                <hr />
+                <div className="row g-4 mb-4">
 
-                <div className="row">
 
-                    <div className="col-md-3">
+                    {/* Budget */}
 
-                        <div className="card text-bg-primary">
+                    <div className="col-md-6 col-lg-3">
+
+                        <div className="card border-0 shadow-sm h-100">
 
                             <div className="card-body">
 
-                                <h5>Budget</h5>
+                                <div className="d-flex justify-content-between">
 
-                                <h3>₹{summary.budgetAmount}</h3>
+                                    <div>
+
+                                        <p className="text-muted mb-1">
+                                            Monthly Budget
+                                        </p>
+
+                                        <h3 className="fw-bold">
+                                            ₹{summary.budgetAmount}
+                                        </h3>
+
+                                    </div>
+
+                                    <span className="fs-2">
+                                        💰
+                                    </span>
+
+                                </div>
 
                             </div>
 
@@ -155,15 +244,34 @@ function Budget() {
 
                     </div>
 
-                    <div className="col-md-3">
 
-                        <div className="card text-bg-success">
+                    {/* Spent */}
+
+                    <div className="col-md-6 col-lg-3">
+
+                        <div className="card border-0 shadow-sm h-100">
 
                             <div className="card-body">
 
-                                <h5>Spent</h5>
+                                <div className="d-flex justify-content-between">
 
-                                <h3>₹{summary.spentAmount}</h3>
+                                    <div>
+
+                                        <p className="text-muted mb-1">
+                                            Total Spent
+                                        </p>
+
+                                        <h3 className="fw-bold text-danger">
+                                            ₹{summary.spentAmount}
+                                        </h3>
+
+                                    </div>
+
+                                    <span className="fs-2">
+                                        💸
+                                    </span>
+
+                                </div>
 
                             </div>
 
@@ -171,15 +279,40 @@ function Budget() {
 
                     </div>
 
-                    <div className="col-md-3">
 
-                        <div className="card text-bg-warning">
+                    {/* Remaining */}
+
+                    <div className="col-md-6 col-lg-3">
+
+                        <div className="card border-0 shadow-sm h-100">
 
                             <div className="card-body">
 
-                                <h5>Remaining</h5>
+                                <div className="d-flex justify-content-between">
 
-                                <h3>₹{summary.remainingAmount}</h3>
+                                    <div>
+
+                                        <p className="text-muted mb-1">
+                                            Remaining
+                                        </p>
+
+                                        <h3
+                                            className={
+                                                summary.remainingAmount < 0
+                                                    ? "fw-bold text-danger"
+                                                    : "fw-bold text-success"
+                                            }
+                                        >
+                                            ₹{summary.remainingAmount}
+                                        </h3>
+
+                                    </div>
+
+                                    <span className="fs-2">
+                                        💵
+                                    </span>
+
+                                </div>
 
                             </div>
 
@@ -187,15 +320,34 @@ function Budget() {
 
                     </div>
 
-                    <div className="col-md-3">
 
-                        <div className="card text-bg-danger">
+                    {/* Progress */}
+
+                    <div className="col-md-6 col-lg-3">
+
+                        <div className="card border-0 shadow-sm h-100">
 
                             <div className="card-body">
 
-                                <h5>Progress</h5>
+                                <div className="d-flex justify-content-between">
 
-                                <h3>{summary.progressPercentage.toFixed(1)}%</h3>
+                                    <div>
+
+                                        <p className="text-muted mb-1">
+                                            Budget Used
+                                        </p>
+
+                                        <h3 className="fw-bold">
+                                            {summary.progressPercentage.toFixed(1)}%
+                                        </h3>
+
+                                    </div>
+
+                                    <span className="fs-2">
+                                        📊
+                                    </span>
+
+                                </div>
 
                             </div>
 
@@ -205,45 +357,75 @@ function Budget() {
 
                 </div>
 
-                <br />
 
-                <div className="progress">
+                {/* Progress Section */}
 
-                    <div
-                        className={
-                            summary.exceeded
-                                ? "progress-bar bg-danger"
-                                : "progress-bar bg-success"
-                        }
-                        style={{
-                           width: `${Math.min(summary.progressPercentage, 100)}%`
-                        }}
-                    >
+                <div className="card border-0 shadow-sm">
 
-                       {summary.progressPercentage.toFixed(0)}%
+                    <div className="card-body p-4">
+
+                        <div className="d-flex justify-content-between mb-2">
+
+                            <h5 className="fw-bold mb-0">
+                                📈 Spending Progress
+                            </h5>
+
+                            <span
+                                className={
+                                    summary.exceeded
+                                        ? "badge bg-danger"
+                                        : "badge bg-success"
+                                }
+                            >
+                                {
+                                    summary.exceeded
+                                        ? "Budget Exceeded"
+                                        : "Within Budget"
+                                }
+                            </span>
+
+                        </div>
+
+
+                        <div
+                            className="progress"
+                            style={{ height: "25px" }}
+                        >
+
+                            <div
+                                className={
+                                    summary.exceeded
+                                        ? "progress-bar bg-danger"
+                                        : "progress-bar bg-success"
+                                }
+                                style={{
+                                    width: `${Math.min(
+                                        summary.progressPercentage,
+                                        100
+                                    )}%`
+                                }}
+                            >
+
+                                {summary.progressPercentage.toFixed(0)}%
+
+                            </div>
+
+                        </div>
+
+
+                        <p className="text-muted mt-3 mb-0">
+
+                            {
+                                summary.exceeded
+                                    ? "You have exceeded your budget. Consider reducing your expenses."
+                                    : "You are currently within your monthly budget."
+                            }
+
+                        </p>
 
                     </div>
 
                 </div>
-
-                <div className="mt-3">
-
-    {
-        summary.exceeded ?
-
-        <span className="badge bg-danger fs-6">
-            Budget Exceeded
-        </span>
-
-        :
-
-        <span className="badge bg-success fs-6">
-            Within Budget
-        </span>
-
-    }
-
-</div>
 
             </div>
 

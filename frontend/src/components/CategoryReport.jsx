@@ -39,51 +39,132 @@ function CategoryReport() {
 
         <>
 
-         <Navbar />
+            <Navbar />
 
-        <div className="container mt-4">
-            <h2>Category Wise Report</h2>
+            <div className="container mt-5 mb-5">
 
-            <button className="btn btn-primary" onClick={() => navigate("/dashboard")}>
-                Back to Dashboard
-            </button>
+                {/* Page Header */}
 
-            <br /><br />
+                <div className="text-center mb-4">
 
-           <table className="table table-striped table-hover">
+                    <h2 className="fw-bold">
+                        📊 Category Wise Report
+                    </h2>
 
-                <thead>
+                    <p className="text-muted">
+                        Understand where your money is being spent
+                    </p>
 
-                    <tr>
+                </div>
 
-                        <th>Category</th>
-                        <th>Total Amount</th>
 
-                    </tr>
+                {/* Back Button */}
 
-                </thead>
+                <div className="mb-4">
 
-                <tbody>
+                    <button
+                        className="btn btn-outline-secondary"
+                        onClick={() => navigate("/dashboard")}
+                    >
+                        ← Back to Dashboard
+                    </button>
 
-                    {
-                        report.map((item) => (
+                </div>
 
-                            <tr key={item.category}>
 
-                                <td>{item.category}</td>
+                {/* No Data */}
 
-                                <td>₹{item.totalAmount}</td>
+                {
+                    report.length === 0 ? (
 
-                            </tr>
+                        <div className="card shadow-sm border-0 text-center p-5">
 
-                        ))
-                    }
+                            <div className="display-4">
+                                📊
+                            </div>
 
-                </tbody>
+                            <h4 className="mt-3">
+                                No Expense Data Available
+                            </h4>
 
-            </table>
+                            <p className="text-muted">
+                                Add some expenses to see your category-wise report.
+                            </p>
 
-        </div>
+                            <button
+                                className="btn btn-primary"
+                                onClick={() => navigate("/add-expense")}
+                            >
+                                ➕ Add Expense
+                            </button>
+
+                        </div>
+
+                    ) : (
+
+                        <div className="card shadow-sm border-0">
+
+                            <div className="card-body p-0">
+
+                                <div className="table-responsive">
+
+                                    <table className="table table-hover mb-0">
+
+                                        <thead className="table-dark">
+
+                                            <tr>
+
+                                                <th>🏷️ Category</th>
+
+                                                <th>💰 Total Amount</th>
+
+                                            </tr>
+
+                                        </thead>
+
+
+                                        <tbody>
+
+                                            {
+                                                report.map((item) => (
+
+                                                    <tr key={item.category}>
+
+                                                        <td>
+
+                                                            <span className="badge bg-secondary">
+                                                                {item.category}
+                                                            </span>
+
+                                                        </td>
+
+                                                        <td className="fw-bold text-danger">
+
+                                                            ₹{item.totalAmount}
+
+                                                        </td>
+
+                                                    </tr>
+
+                                                ))
+                                            }
+
+                                        </tbody>
+
+                                    </table>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    )
+
+                }
+
+            </div>
+
         </>
 
     );
